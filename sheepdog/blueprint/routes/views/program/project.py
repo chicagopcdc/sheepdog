@@ -282,7 +282,12 @@ def get_entities_by_id(program, project, entity_id_string):
     # confined to it
     project_id = "{}-{}".format(program, project)
     with flask.current_app.db.session_scope():
-        dictionary_nodes = flask.current_app.db.nodes().ids(entity_ids).props(project_id=project_id).all()
+        dictionary_nodes = (
+            flask.current_app.db.nodes()
+            .ids(entity_ids)
+            .props(project_id=project_id)
+            .all()
+        )
         project_nodes = flask.current_app.db.nodes(models.Project).ids(entity_ids).all()
         program_nodes = flask.current_app.db.nodes(models.Program).ids(entity_ids).all()
 
